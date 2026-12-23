@@ -43,7 +43,7 @@ File: `src/ai/search.js`
 - [ ] `searchIterative` (Hard, always under 2 seconds)
 - [ ] Report: explanation of each AI level, candidate walls, move ordering
 
-## Task 4 - User interface
+## Task 4 - User interface and video
 
 Files: `src/ui/geometry.js`, `src/ui/renderer.js`, `src/ui/controller.js`, `style.css`
 
@@ -51,16 +51,17 @@ Files: `src/ui/geometry.js`, `src/ui/renderer.js`, `src/ui/controller.js`, `styl
 - [ ] `controller.js`: both modes, messages, winner, reset
 - [ ] Visual design
 - [ ] Screenshots for the README
+- [ ] Record the demo video once all three AI levels work, and put its link in the
+      README and the report. Do not record on a computer that is running experiments
 - [ ] Report: design and architecture of the UI
 
-## Task 5 - Experiments, report and video
+## Task 5 - Experiments and report
 
 Files: `experiments/match.js`, `experiments/pruning.js`, `README.md`
 
 - [ ] `createOpening`, `playGame`, `runMatch`, `comparePruning`
 - [ ] Run the experiments below and make the tables and charts
 - [ ] Report: experiments and discussion; collect all parts into one PDF
-- [ ] Record the demo video and put its link in the README and the report
 
 | Experiment | Command |
 | --- | --- |
