@@ -1,0 +1,18 @@
+{
+  "name": "quoridor-ai",
+  "version": "0.1.0",
+  "description": "Quoridor with a classical-search AI (CSE472s term project)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/*.test.js",
+    "test:1": "node --test tests/task1-*.test.js",
+    "test:2": "node --test tests/task2-*.test.js",
+    "test:3": "node --test tests/task3-*.test.js",
+    "test:4": "node --test tests/task4-*.test.js",
+    "test:5": "node --test tests/task5-*.test.js",
+    "experiment": "node experiments/run.js"
+  }
+}

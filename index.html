@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quoridor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <canvas id="board" width="640" height="640" aria-label="Quoridor board"></canvas>
+
+    <section class="panel">
+      <h1>Quoridor</h1>
+      <p id="message" role="status"></p>
+
+      <dl>
+        <dt>Player 1 walls</dt><dd id="walls-0">10</dd>
+        <dt>Player 2 walls</dt><dd id="walls-1">10</dd>
+      </dl>
+
+      <label>Mode
+        <select id="mode">
+          <option value="hvh">Human vs Human</option>
+          <option value="hvc">Human vs Computer</option>
+        </select>
+      </label>
+      <label>Computer level
+        <select id="level">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <button id="new-game" type="button">New game</button>
+    </section>
+  </main>
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* TASK 4 - Basic layout only. Colours and visual design are up to you. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #f3f1ec; }
+main { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding: 32px 16px; }
+canvas { max-width: 100%; height: auto; background: #fff; border: 1px solid #bbb; }
+.panel { width: 260px; }
+.panel label { display: block; margin-bottom: 12px; }
+.panel select, .panel button { width: 100%; margin-top: 4px; padding: 8px; font: inherit; }
+#message { min-height: 3em; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+dd { margin: 0; font-weight: bold; }
