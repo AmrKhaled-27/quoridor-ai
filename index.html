@@ -15,10 +15,14 @@
       <h1>Quoridor</h1>
       <p id="message" role="status"></p>
 
-      <dl>
-        <dt>Player 1 walls</dt><dd id="walls-0">10</dd>
-        <dt>Player 2 walls</dt><dd id="walls-1">10</dd>
-      </dl>
+      <div class="player" id="player-0">
+        <span id="name-0">Player 1</span>
+        <span><strong id="walls-0">10</strong> walls left</span>
+      </div>
+      <div class="player" id="player-1">
+        <span id="name-1">Player 2</span>
+        <span><strong id="walls-1">10</strong> walls left</span>
+      </div>
 
       <label>Mode
         <select id="mode">
@@ -34,6 +38,14 @@
         </select>
       </label>
       <button id="new-game" type="button">New game</button>
+      <div class="actions">
+        <button id="undo" type="button">Undo</button>
+        <button id="redo" type="button">Redo</button>
+        <button id="save" type="button">Save game</button>
+        <button id="load" type="button">Load game</button>
+      </div>
+      <input id="load-file" type="file" accept=".json,application/json" hidden>
+      <p class="help">Click a marked square to move, or a gap between squares to place a wall. Reach the row in your color.</p>
     </section>
   </main>
   <script type="module" src="src/ui/main.js"></script>

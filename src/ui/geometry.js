@@ -1,6 +1,4 @@
 // TASK 4 - Conversion between canvas pixels and board positions. No drawing here.
-import { notImplemented } from '../notImplemented.js';
-
 /** @typedef {import('../game/state.js').Cell} Cell */
 /** @typedef {import('../game/state.js').Wall} Wall */
 
@@ -18,21 +16,45 @@ export function createLayout(canvasSize, size) {
 
 /** @param {Layout} layout @param {Cell} cell @returns {{x: number, y: number}} top-left pixel */
 export function cellToPixel(layout, cell) {
-  return notImplemented(4, 'cellToPixel');
+  const step = layout.cell + layout.gap;
+  return { x: cell.col * step, y: cell.row * step };
+}
+
+/**
+ * Where a pixel falls along one axis: the square index and whether it is in the
+ * gap after that square. null when off the board.
+ */
+function locate(layout, size, position) {
+  const length = size * layout.cell + (size - 1) * layout.gap;
+  if (position < 0 || position >= length) return null;
+  const step = layout.cell + layout.gap;
+  const index = Math.floor(position / step);
+  return { index, inGap: position - index * step >= layout.cell };
 }
 
 /**
  * @returns {Cell | null} the square at this pixel, or null in a gap or off the board
  */
 export function pixelToCell(layout, size, x, y) {
-  return notImplemented(4, 'pixelToCell');
+  const col = locate(layout, size, x);
+  const row = locate(layout, size, y);
+  if (!col || !row || col.inGap || row.inGap) return null;
+  return { row: row.index, col: col.index };
 }
 
 /**
  * The wall the user is pointing at. Horizontal gap = 'h', vertical gap = 'v'.
+ * Where two gaps cross, 'h' is chosen.
  * Near the right/bottom edge, clamp row and col to size - 2.
  * @returns {Wall | null} null when the pixel is not in a gap
  */
 export function pixelToWall(layout, size, x, y) {
-  return notImplemented(4, 'pixelToWall');
+  const col = locate(layout, size, x);
+  const row = locate(layout, size, y);
+  if (!col || !row || (!col.inGap && !row.inGap)) return null;
+  return {
+    row: Math.min(row.index, size - 2),
+    col: Math.min(col.index, size - 2),
+    orientation: row.inGap ? 'h' : 'v',
+  };
 }
