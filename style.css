@@ -1,11 +1,19 @@
-/* TASK 4 - Basic layout only. Colours and visual design are up to you. */
+/* TASK 4 - A wooden board on a calm page. Player colours match renderer.js. */
+:root { --ink: #24201d; --page: #e9ece6; --wood: #4a2f22; --blue: #3f7fbf; --red: #c94c38; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #f3f1ec; }
-main { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding: 32px 16px; }
-canvas { max-width: 100%; height: auto; background: #fff; border: 1px solid #bbb; }
-.panel { width: 260px; }
-.panel label { display: block; margin-bottom: 12px; }
-.panel select, .panel button { width: 100%; margin-top: 4px; padding: 8px; font: inherit; }
-#message { min-height: 3em; }
-dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-dd { margin: 0; font-weight: bold; }
+body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; color: var(--ink); background: var(--page); }
+main { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px; padding: 32px 16px; }
+canvas { width: min(640px, 100%, calc(100vh - 88px)); min-width: 300px; height: auto; border: 12px solid var(--wood); border-radius: 10px; background: var(--wood); box-shadow: 0 12px 30px rgb(74 47 34 / 0.3); cursor: pointer; }
+.panel { width: 280px; }
+h1 { margin: 0; font-family: Georgia, serif; font-size: 2.5rem; color: var(--wood); }
+#message { min-height: 3em; font-size: 1.1rem; font-weight: 600; }
+.player { display: flex; justify-content: space-between; margin-bottom: 8px; padding: 12px; background: #fff; border-left: 8px solid var(--blue); border-radius: 6px; }
+#player-1 { border-left-color: var(--red); }
+.player.active { outline: 3px solid var(--wood); }
+label { display: block; margin-top: 12px; }
+select, button { width: 100%; margin-top: 4px; padding: 9px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #a9a89f; border-radius: 6px; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#new-game { margin-top: 16px; color: #fff; background: var(--wood); border-color: var(--wood); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.help { font-size: 0.9rem; line-height: 1.5; }
